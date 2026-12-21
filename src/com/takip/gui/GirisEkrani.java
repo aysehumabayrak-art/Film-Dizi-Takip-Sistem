@@ -14,37 +14,18 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
 import java.awt.*;
 
-/**
- * Kişisel Film ve Dizi Takip Sistemi - Kullanıcı Kimlik Doğrulama Ekranı
- * 
- * Bu sınıf, uygulamanın giriş kapısıdır. Kullanıcıların sisteme giriş yapmasını
- * (Authentication) ve yeni hesap oluşturmasını (Registration) sağlayan iki sekmeli
- * modern bir GUI arayüzüdür.
- * 
- * Yeni Özellikler (v5.5 - Oturum ve Hesap Kalıcılığı):
- * 1. Başlangıçta kayıtlı tüm kullanıcı hesapları (kullanicilar.txt) otomatik yüklenir.
- * 2. Yeni üye olan kullanıcılar kalıcı olarak saklanır, program yeniden açıldığında giriş yapabilirler.
- * 3. Başarılı giriş sonrasında kullanıcıya özel oturum ve izleme listesi (AnaPencere) yüklenir.
- * 
- * @author Proje Geliştirme Ekibi
- * @version 5.5 (Hesap Kalıcılığı ve Oturum Doğrulama)
- */
 public class GirisEkrani extends JFrame {
 
     private static final long serialVersionUID = 1L;
 
-    // =========================================================================
     // RENK VE STİL SABİTLERİ
-    // =========================================================================
     private static final Color RENK_ARKA_PLAN = new Color(245, 247, 250);
     private static final Color RENK_BEYAZ = Color.WHITE;
     private static final Color RENK_KENARLIK = new Color(222, 226, 230);
     private static final Color RENK_ANA_MAVI = new Color(25, 118, 210);   // #1976D2
     private static final Color RENK_KAYIT_YESIL = new Color(40, 167, 69); // #28A745
 
-    // =========================================================================
     // BİLEŞENLER
-    // =========================================================================
     private JTabbedPane tabbedPane;
 
     // Giriş Bileşenleri
@@ -58,11 +39,8 @@ public class GirisEkrani extends JFrame {
     private JPasswordField txtKayitSifre;
     private JButton btnKayitOl;
 
-    // =========================================================================
-    // YAPICI METOT (CONSTRUCTOR)
-    // =========================================================================
+    // YAPICI METOT
     public GirisEkrani() {
-        // Kayıtlı kullanıcı hesaplarını diskten belleğe yükle
         DosyaYoneticisi.kullanicilariYukle();
 
         pencereAyarlariniYap();
@@ -74,7 +52,7 @@ public class GirisEkrani extends JFrame {
         setSize(450, 500);
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null); // Ekran ortasında aç
+        setLocationRelativeTo(null); 
         getContentPane().setBackground(RENK_ARKA_PLAN);
         setLayout(new BorderLayout());
     }
@@ -97,7 +75,6 @@ public class GirisEkrani extends JFrame {
         // 3. Alt Telif / Bilgi Şeridi
         add(olusturAltBilgiPaneli(), BorderLayout.SOUTH);
 
-        // Enter tuşuna basıldığında aktif sekmeye göre buton çalışsın
         getRootPane().setDefaultButton(btnGirisYap);
         tabbedPane.addChangeListener(e -> {
             if (tabbedPane.getSelectedIndex() == 0) {
@@ -133,9 +110,7 @@ public class GirisEkrani extends JFrame {
         return header;
     }
 
-    // =========================================================================
     // A) GİRİŞ YAP SEKMESİ (SADELEŞTİRİLMİŞ)
-    // =========================================================================
     private JPanel olusturGirisSekmesi() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -178,9 +153,7 @@ public class GirisEkrani extends JFrame {
         return panel;
     }
 
-    // =========================================================================
     // B) ÜYE OL SEKMESİ
-    // =========================================================================
     private JPanel olusturKayitSekmesi() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -292,9 +265,7 @@ public class GirisEkrani extends JFrame {
         return alt;
     }
 
-    // =========================================================================
     // İŞ MANTIKLARI VE ETKİLEŞİMLER
-    // =========================================================================
     /**
      * Giriş yap butonuna basıldığında çalışır.
      */
@@ -403,7 +374,7 @@ public class GirisEkrani extends JFrame {
         txtKayitEmail.setText("");
         txtKayitSifre.setText("");
 
-        tabbedPane.setSelectedIndex(0); // Giriş Yap sekmesine geç
+        tabbedPane.setSelectedIndex(0);
         txtGirisKullanici.setText(isim);
         txtGirisSifre.requestFocus();
     }
