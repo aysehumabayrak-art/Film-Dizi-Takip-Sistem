@@ -9,21 +9,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
 
-/**
- * Kişisel Film ve Dizi Takip Sistemi - Kullanıcı Profili ve İzleme İstatistikleri Dialog Penceresi
- * 
- * Bu sınıf, kullanıcının kişisel arşivindeki izleme verilerini ve alışkanlıklarını
- * "Yapım" odaklı modern kart tasarımıyla görselleştiren modal iletişim penceresidir.
- * 
- * Yapılan İyileştirmeler (v3.7):
- * - Tüm metinlerde "Eser" kelimesi yerine "Yapım" ifadesi kullanılmıştır:
- *   * "Toplam İzlenen Yapım"
- *   * "İzleme Listesindeki Yapımlar"
- *   * "Puanlanan yapımlar üzerinden"
- * 
- * @author Proje Geliştirme Ekibi
- * @version 3.7 (Yapım Odaklı Profil ve İstatistik Modülü)
- */
 public class IstatistikDialog extends JDialog {
 
     private static final long serialVersionUID = 1L;
