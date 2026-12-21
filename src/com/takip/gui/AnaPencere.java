@@ -20,43 +20,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Kişisel Film ve Dizi Takip Sistemi - Ana Kullanıcı Arayüzü (GUI)
- * 
- * Bu sınıf, uygulamanın sekmeli/sayfalı (CardLayout Mimari) ana penceresidir.
- * 
- * Yeni Özellikler (v5.5 - Kullanıcı Bazlı Veri Kalıcılığı ve Oturum Mimarisi):
- * 1. Oturum & Veri Kalıcılığı (DosyaYoneticisi):
- *    - Her kullanıcı kendi adına özel dosya ('veriler_{kullaniciAdi}.txt') üzerinden izole çalışır.
- *    - Kullanıcı tekrar giriş yaptığında izledikleri, puanları, yorumları ve listeleri eksiksiz geri yüklenir.
- *    - İlk defa giriş yapan kullanıcılara popüler keşfet kataloğu atanır ve yeni profil dosyası oluşturulur.
- * 2. Çıkış Yap & Kapatma Anında Otomatik Kayıt:
- *    - [Çıkış Yap] butonuna basıldığında oturum verileri anında kaydedilir ve kullanıcı bilgilendirilir.
- *    - Pencerenin sağ üstündeki kırmızı "X" butonuna basıldığında 'windowClosing' yakalanarak veriler sessizce otomatik kaydedilir.
- * 3. Hızlı Kart Etkileşim Butonları:
- *    - [✓ İzledim]: Yıldız puanlama ve yorum modal penceresini açar; yapımı "İzlediklerim" listesine ekler.
- *    - [➕ İzlemek İstiyorum]: Tek tıkla yapımı "Sonra İzlenecekler" listesine ekler.
- * 4. Boş Liste (Empty State) ve Dinamik Rozet Yönetimi.
- * 
- * @author Proje Geliştirme Ekibi
- * @version 5.5 (Veri Kalıcılığı ve Kullanıcı İzolasyonu)
- */
 public class AnaPencere extends JFrame {
 
     private static final long serialVersionUID = 1L;
 
-    // =========================================================================
-    // KART TANIMLARI (CARDLAYOUT SABİTLERİ)
-    // =========================================================================
+    // KART TANIMLARI
     public static final String KART_TUMU = "TUMU";
     public static final String KART_IZLENEN_TUMU = "IZLENEN_TUMU";
     public static final String KART_IZLENEN_FILMLER = "IZLENEN_FILMLER";
     public static final String KART_IZLENEN_DIZILER = "IZLENEN_DIZILER";
     public static final String KART_IZLENECEKLER = "IZLENECEKLER";
 
-    // =========================================================================
     // RENK VE STİL SABİTLERİ
-    // =========================================================================
     private static final Color RENK_ARKA_PLAN = new Color(245, 247, 250);
     private static final Color RENK_KART_BEYAZ = Color.WHITE;
     private static final Color RENK_KENARLIK = new Color(222, 226, 230);
@@ -80,15 +55,11 @@ public class AnaPencere extends JFrame {
     private static final int AFIS_GENISLIK = 100;
     private static final int AFIS_YUKSEKLIK = 140;
 
-    // =========================================================================
     // İŞ MANTIĞI VE OTURUM NESNELERİ
-    // =========================================================================
     private final FilmYoneticisi filmYoneticisi;
     private final Kullanici aktifKullanici;
 
-    // =========================================================================
     // GÖRÜNÜM VE CARDLAYOUT BİLEŞENLERİ
-    // =========================================================================
     private CardLayout cardLayout;
     private JPanel panelKartKapsayici;
     private String aktifSekme = KART_TUMU;
@@ -102,9 +73,7 @@ public class AnaPencere extends JFrame {
     private final Map<String, JPanel> listePanelleri = new HashMap<>();
     private JLabel lblDurumCubugu;
 
-    // =========================================================================
     // YAPICI METOTLAR (CONSTRUCTORS)
-    // =========================================================================
     public AnaPencere() {
         this(new Kullanici("admin", "admin@mail.com", "1234"));
     }
@@ -180,7 +149,6 @@ public class AnaPencere extends JFrame {
 
     /**
      * Aktif kullanıcının güncel izleme ve katalog verilerini yerel dosyaya kaydeder.
-     * 
      * @param sessizMi true ise kullanıcıya diyalog kutusu göstermez (arka plan otomatik kaydı)
      * @return Kayıt başarılı ise true, aksi halde false
      */
@@ -235,10 +203,10 @@ public class AnaPencere extends JFrame {
         panelUstKombine.add(olusturNavigasyonPaneli(), BorderLayout.SOUTH);
         add(panelUstKombine, BorderLayout.NORTH);
 
-        // 3. ADIM: Orta Alan (CardLayout Panelini Merkeze Ekle)
+        // 3. ADIM: Orta Alan
         add(panelKartKapsayici, BorderLayout.CENTER);
 
-        // 4. ADIM: Alt Alan (Status Bar)
+        // 4. ADIM: Alt Alan
         add(olusturDurumCubuguPaneli(), BorderLayout.SOUTH);
 
         // 5. ADIM: Başlangıç Sekme Seçimi
@@ -343,9 +311,7 @@ public class AnaPencere extends JFrame {
         }
     }
 
-    // =========================================================================
     // SADELEŞTİRİLMİŞ NAVİGASYON PANELİ (3 ANA BUTON + AÇILIR MENÜ)
-    // =========================================================================
     private JPanel olusturNavigasyonPaneli() {
         JPanel navBar = new JPanel(new BorderLayout(15, 0));
         navBar.setBackground(Color.WHITE);
@@ -362,7 +328,7 @@ public class AnaPencere extends JFrame {
         btnTumu.addActionListener(e -> sekmeSec(KART_TUMU));
         panelSekmeler.add(btnTumu);
 
-        // 2. [İzlediklerim ▼] Açılır Menülü (Dropdown) Buton
+        // 2. [İzlediklerim ▼] Açılır Menülü Buton
         popupIzlediklerim = olusturIzlediklerimPopup();
         btnIzlediklerim = olusturNavButon("İzlediklerim ▼");
         btnIzlediklerim.addActionListener(e -> {
@@ -582,7 +548,7 @@ public class AnaPencere extends JFrame {
 
         JPanel panelKutu = new JPanel();
         panelKutu.setLayout(new BoxLayout(panelKutu, BoxLayout.Y_AXIS));
-        panelKutu.setBackground(new Color(248, 249, 250)); // Açık gri zemin
+        panelKutu.setBackground(new Color(248, 249, 250));
         panelKutu.setBorder(new CompoundBorder(
                 new LineBorder(new Color(222, 226, 230), 1, true),
                 new EmptyBorder(34, 48, 34, 48)
@@ -598,7 +564,7 @@ public class AnaPencere extends JFrame {
 
         JLabel lblBaslik = new JLabel(baslik);
         lblBaslik.setFont(new Font("Segoe UI", Font.BOLD, 17));
-        lblBaslik.setForeground(new Color(51, 65, 85)); // Soluk gri / antrasit renk
+        lblBaslik.setForeground(new Color(51, 65, 85));
         lblBaslik.setAlignmentX(Component.CENTER_ALIGNMENT);
         panelKutu.add(lblBaslik);
 
@@ -606,7 +572,7 @@ public class AnaPencere extends JFrame {
             panelKutu.add(Box.createVerticalStrut(8));
             JLabel lblAciklama = new JLabel(aciklama);
             lblAciklama.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-            lblAciklama.setForeground(new Color(100, 116, 139)); // Soluk gri renk
+            lblAciklama.setForeground(new Color(100, 116, 139));
             lblAciklama.setAlignmentX(Component.CENTER_ALIGNMENT);
             panelKutu.add(lblAciklama);
         }
@@ -617,8 +583,7 @@ public class AnaPencere extends JFrame {
 
     /**
      * Film veya Dizi kartını üretir.
-     * 
-     * Sağ panelde (EAST):
+     * Sağ panelde:
      * - Nötr ise: [✓ İzledim] ve [➕ İzlemek İstiyorum] butonları
      * - İzlendi ise: [✓ İzlendi (X/5)] rozeti, [⭐ Puanı Düzenle] ve [✕ Listeden Çıkar] butonları
      * - İzlenecek ise: [📌 Listede] rozeti, [✓ Şimdi İzledim] ve [✕ Listeden Çıkar] butonları
@@ -635,9 +600,7 @@ public class AnaPencere extends JFrame {
         kart.setMinimumSize(new Dimension(650, 160));
         kart.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
 
-        // =====================================================================
         // SOL ALAN (WEST): 100x140 AFİŞ POSTER BİLEŞENİ
-        // =====================================================================
         JPanel panelWest = new JPanel(new BorderLayout());
         panelWest.setOpaque(false);
         panelWest.setPreferredSize(new Dimension(AFIS_GENISLIK, AFIS_YUKSEKLIK));
@@ -661,9 +624,7 @@ public class AnaPencere extends JFrame {
         panelWest.add(lblAfis, BorderLayout.CENTER);
         kart.add(panelWest, BorderLayout.WEST);
 
-        // =====================================================================
         // SAĞ ALAN (EAST): HIZLI ETKİLEŞİM VE YÖNETİM BUTONLARI
-        // =====================================================================
         JPanel panelEast = new JPanel();
         panelEast.setLayout(new BoxLayout(panelEast, BoxLayout.Y_AXIS));
         panelEast.setOpaque(false);
@@ -825,9 +786,7 @@ public class AnaPencere extends JFrame {
 
         kart.add(panelEast, BorderLayout.EAST);
 
-        // =====================================================================
         // ORTA ALAN (CENTER): BİLGİ VE YORUMLAR
-        // =====================================================================
         JPanel panelCenter = new JPanel();
         panelCenter.setLayout(new BoxLayout(panelCenter, BoxLayout.Y_AXIS));
         panelCenter.setOpaque(false);
@@ -1075,7 +1034,7 @@ public class AnaPencere extends JFrame {
                 yildizlariYenile.accept(seciliPuan[0]);
             });
 
-            // Hover (Fare Üzerine Gelme / Çekilme)
+            // Hover
             btn.addMouseListener(new java.awt.event.MouseAdapter() {
                 @Override
                 public void mouseEntered(java.awt.event.MouseEvent e) {
