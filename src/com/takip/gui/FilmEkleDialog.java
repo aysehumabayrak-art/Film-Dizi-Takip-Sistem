@@ -18,31 +18,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
-/**
- * Kişisel Film ve Dizi Takip Sistemi - Eser / Yapım Ekleme Formu (Modal Dialog)
- * 
- * Bu sınıf, sisteme yeni bir film veya dizi kaydı eklenmesini sağlayan
- * modern modal form penceresidir.
- * 
- * Yeni Güncellemeler (v3.9):
- * 1. Nötr / Boş Başlangıç Seçimleri:
- *    - Eser Türü (Film / Dizi) ComboBox'ı başlangıçta "Seçiniz..." ile açılır;
- *      hiçbir tür otomatik olarak seçilmez.
- *    - İzleme Durumu (İzledim / İzlenecek) ComboBox'ı başlangıçta "Seçiniz..." ile açılır;
- *      hiçbir durum varsayılan olarak seçili gelmez.
- * 2. Doğrulama ve Kayıt Engeli:
- *    - Tür seçilmemişse: "Lütfen yapım türünü (Film veya Dizi) seçiniz!" uyarısı verilir.
- *    - Durum seçilmemişse: "Lütfen izleme durumunu (İzledim veya İzlenecek) seçiniz!" uyarısı verilir.
- * 3. Form Sıfırlama (resetForm):
- *    - Form her açıldığında ve her başarılı kayıt sonrasında tüm alanlar
- *      otomatik olarak nötr/boş durumuna sıfırlanır.
- * 4. Puanlama (Yıldızlar) Durumu:
- *    - Durum henüz seçilmediğinde yıldızlar tamamen pasif (gri ve tıklanamaz) başlar.
- *    - Yalnızca "İzledim" seçildiğinde yıldız puanlama interaktifleşir.
- * 
- * @author Proje Geliştirme Ekibi
- * @version 3.9 (Nötr Başlangıç ve Form Sıfırlama)
- */
 public class FilmEkleDialog extends JDialog {
 
     private static final long serialVersionUID = 1L;
@@ -53,8 +28,8 @@ public class FilmEkleDialog extends JDialog {
     private static final Color RENK_ANA = new Color(13, 110, 253);
 
     // Yıldız Puanlama Renkleri
-    private static final Color RENK_YILDIZ_DOLU = new Color(245, 166, 35); // Parlak altın sarısı
-    private static final Color RENK_YILDIZ_BOS = new Color(200, 200, 200);   // Açık gri
+    private static final Color RENK_YILDIZ_DOLU = new Color(245, 166, 35);
+    private static final Color RENK_YILDIZ_BOS = new Color(200, 200, 200);
 
     private final FilmYoneticisi filmYoneticisi;
     private final AnaPencere anaPencere;
@@ -69,7 +44,7 @@ public class FilmEkleDialog extends JDialog {
     private JScrollPane scrollOneriler;
     private boolean programatikMetinDegisimi = false;
 
-    // Standart Form Alanları (Nötr Başlatılan Seçim Bileşenleri)
+    // Standart Form Alanları
     private JTextField txtFilmAdi;
     private JComboBox<String> cmbTur;
     private JTextField txtAfisUrl;
@@ -92,7 +67,7 @@ public class FilmEkleDialog extends JDialog {
 
         dialogAyarlariniYap();
         arayuzuOlustur();
-        resetForm(); // Form başlangıçta tamamen nötr ve boş başlasın
+        resetForm();
     }
 
     private void dialogAyarlariniYap() {
@@ -133,9 +108,7 @@ public class FilmEkleDialog extends JDialog {
         panelGövde.setBackground(RENK_KART_BEYAZ);
         panelGövde.setBorder(new EmptyBorder(16, 24, 16, 24));
 
-        // =====================================================================
         // 0. AKILLI KATALOG ARAMA VE OTOMATİK DOLDURMA ALANI
-        // =====================================================================
         JPanel panelAramaKarti = new JPanel();
         panelAramaKarti.setLayout(new BoxLayout(panelAramaKarti, BoxLayout.Y_AXIS));
         panelAramaKarti.setBackground(new Color(241, 247, 255));
@@ -265,9 +238,7 @@ public class FilmEkleDialog extends JDialog {
             }
         });
 
-        // =====================================================================
         // 1. Film / Dizi Adı
-        // =====================================================================
         panelGövde.add(olusturEtiket("Film / Dizi Adı: *"));
         txtFilmAdi = new JTextField();
         txtFilmAdi.setFont(new Font("Segoe UI", Font.PLAIN, 14));
@@ -276,21 +247,17 @@ public class FilmEkleDialog extends JDialog {
         panelGövde.add(txtFilmAdi);
         panelGövde.add(Box.createVerticalStrut(10));
 
-        // =====================================================================
-        // 2. Eser Türü (Nötr Başlatma: 'Seçiniz...', Zorunlu Seçim)
-        // =====================================================================
+        // 2. Eser Türü 
         panelGövde.add(olusturEtiket("Eser Türü: *"));
         cmbTur = new JComboBox<>(new String[]{"Seçiniz...", "Film", "Dizi"});
         cmbTur.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         cmbTur.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         cmbTur.setAlignmentX(Component.LEFT_ALIGNMENT);
-        cmbTur.setSelectedIndex(0); // Başlangıçta boş/nötr gelsin
+        cmbTur.setSelectedIndex(0);
         panelGövde.add(cmbTur);
         panelGövde.add(Box.createVerticalStrut(10));
 
-        // =====================================================================
-        // 3. Afiş Görsel Bağlantısı (URL)
-        // =====================================================================
+        // 3. Afiş Görsel Bağlantısı 
         panelGövde.add(olusturEtiket("Afiş Görsel Bağlantısı (URL):"));
         txtAfisUrl = new JTextField();
         txtAfisUrl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -306,21 +273,17 @@ public class FilmEkleDialog extends JDialog {
         panelGövde.add(lblAfisBilgi);
         panelGövde.add(Box.createVerticalStrut(10));
 
-        // =====================================================================
         // 4. İzleme Durumu (Nötr Başlatma: 'Seçiniz...', Zorunlu Seçim)
-        // =====================================================================
         panelGövde.add(olusturEtiket("İzleme Durumu: *"));
         cmbDurum = new JComboBox<>(new String[]{"Seçiniz...", "İzledim", "İzlenecek"});
         cmbDurum.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         cmbDurum.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         cmbDurum.setAlignmentX(Component.LEFT_ALIGNMENT);
-        cmbDurum.setSelectedIndex(0); // Başlangıçta hiçbir durum seçili olmasın
+        cmbDurum.setSelectedIndex(0);
         panelGövde.add(cmbDurum);
         panelGövde.add(Box.createVerticalStrut(10));
 
-        // =====================================================================
         // 5. MODERN İNTERAKTİF YILDIZ PUANLAMA BİLEŞENİ
-        // =====================================================================
         panelGövde.add(olusturEtiket("Puanınız (1 - 5 Yıldız):"));
         JPanel panelYildizlar = new JPanel(new FlowLayout(FlowLayout.LEFT, 2, 0));
         panelYildizlar.setOpaque(false);
@@ -381,7 +344,6 @@ public class FilmEkleDialog extends JDialog {
         panelGövde.add(panelYildizlar);
         panelGövde.add(Box.createVerticalStrut(10));
 
-        // Başlangıçta izleme durumu "Seçiniz..." olduğu için yıldızlar devre dışıdır
         yildizlariAktiflestir(false);
 
         // İzleme durumu değiştiğinde yıldızları dinamik aktif/pasif yap
@@ -394,9 +356,7 @@ public class FilmEkleDialog extends JDialog {
             }
         });
 
-        // =====================================================================
         // 6. YORUMU YAPAN (İSİM) ALANI
-        // =====================================================================
         String aktifIsim = (anaPencere != null && anaPencere.getAktifKullanici() != null)
                 ? anaPencere.getAktifKullanici().getIsim()
                 : "Kullanıcı";
@@ -417,9 +377,7 @@ public class FilmEkleDialog extends JDialog {
         panelGövde.add(lblYapanBilgi);
         panelGövde.add(Box.createVerticalStrut(10));
 
-        // =====================================================================
         // 7. KULLANICI YORUMU ALANI
-        // =====================================================================
         panelGövde.add(olusturEtiket("Kullanıcı Yorumu:"));
         txtYorum = new JTextArea(3, 20);
         txtYorum.setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -637,13 +595,13 @@ public class FilmEkleDialog extends JDialog {
             txtFilmAdi.setText("");
         }
         if (cmbTur != null) {
-            cmbTur.setSelectedIndex(0); // Nötr 'Seçiniz...'
+            cmbTur.setSelectedIndex(0);
         }
         if (txtAfisUrl != null) {
             txtAfisUrl.setText("");
         }
         if (cmbDurum != null) {
-            cmbDurum.setSelectedIndex(0); // Nötr 'Seçiniz...'
+            cmbDurum.setSelectedIndex(0);
         }
 
         seciliPuan = 0;
@@ -714,11 +672,9 @@ public class FilmEkleDialog extends JDialog {
         String tur = (String) cmbTur.getSelectedItem();
         String afisUrl = txtAfisUrl.getText().trim();
         
-        // ComboBox seçimi: 1 -> "İzledim" (true), 2 -> "İzlenecek" (false)
         boolean izlendi = (cmbDurum.getSelectedIndex() == 1);
         int puan = izlendi ? this.seciliPuan : 0;
 
-        // Kullanıcı Yorumu ve Yorum Yapan Kişi Bilgisi
         String hamYorum = txtYorum.getText().trim();
         String yorumYapan = txtYorumYapan.getText().trim();
 
